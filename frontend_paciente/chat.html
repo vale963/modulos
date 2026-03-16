@@ -1,0 +1,42 @@
+<h2>Chat de apoyo emocional</h2>
+
+<input id="mensaje" placeholder="Escribe cómo te sientes">
+
+<button onclick="enviar()">Enviar</button>
+
+<div id="chat"></div>
+
+<script>
+
+function enviar(){
+
+let mensaje = document.getElementById("mensaje").value
+
+fetch("http://127.0.0.1:8000/chat",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+id_paciente:1,
+mensaje:mensaje
+})
+
+})
+.then(res=>res.json())
+.then(data=>{
+
+document.getElementById("chat").innerHTML +=
+"<p><b>Paciente:</b>"+mensaje+"</p>"
+
+document.getElementById("chat").innerHTML +=
+"<p><b>Chatbot:</b>"+data.respuesta+"</p>"
+
+})
+
+}
+
+</script>

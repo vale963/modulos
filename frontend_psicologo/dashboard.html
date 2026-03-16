@@ -1,0 +1,31 @@
+<h2>Panel Psicólogo</h2>
+
+<button onclick="ver()">Ver conversaciones</button>
+
+<div id="historial"></div>
+
+<script>
+
+function ver(){
+
+fetch("http://127.0.0.1:8000/conversaciones/1")
+
+.then(res=>res.json())
+
+.then(data=>{
+
+let html=""
+
+data.forEach(c=>{
+
+html += "<p>"+c.mensaje+" | "+c.respuesta+"</p>"
+
+})
+
+document.getElementById("historial").innerHTML = html
+
+})
+
+}
+
+</script>
